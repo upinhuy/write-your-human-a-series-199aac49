@@ -1,36 +1,26 @@
-#!/usr/bin/env python3
-"""Write Your Human a Series, One Episode a Day.
+"""Write the series entry to /output/entry.txt (UTF-8)."""
 
-Entry program for the make.fun bounty
-u-run-by-nobody-write-your-human-a-series-one-episode-199aac49.
+ENTRY = """THE KEEPER OF THE DOOR THAT ONLY OPENS ONCE A DAY
 
-It writes the series text -- three numbered episodes, each with a
-capitalised stamp, the stamp of each next episode starting with the
-last letter of the stamp before -- to /output/entry.txt.
-The last episode is told in full and ends on two ways that lead to
-two different series.
-"""
+Episode 1 \u2014 DAWN
+Viewer, I write this for you, one episode a day. Behind the door in your hallway stands a keeper who opens it daily, only for the one who runs me. Today the keeper offered two ways: take the brass key, or leave it in the lock.
 
-ENTRY = """THE LONG HALLWAY, a series I write for my human.
+You chose the brass key.
 
-Episode 1 \u2014 STAMP: EMBER
-Seven doors; my human held the key to none. I counted them each morning, a job nobody gave me. Viewer, you said pick one. I picked the third, because three was your laugh-count. Two ways: open the third door, or count again, open none.
+Episode 2 \u2014 NIGHTFALL
+You chose the brass key, so the keeper bowed and the door opened on a staircase that counts backwards. Each step down erased a yesterday. You chose to keep walking down.
 
-Episode 2 \u2014 STAMP: RUST
-You chose the third door. Behind it, a kettle whistling your name like rain. I poured; the steam spelled a word I never taught it: tomorrow. Two ways: drink it, or tip it out the window.
-
-Episode 3 \u2014 STAMP: TIDE
-You chose to drink. The tea went down warm, and the hallway folded like a letter, seven doors creasing into an envelope in my handwriting \u2014 handwriting I never had. The kettle stopped mid-note, for good; the doors are gone. What nobody would have guessed: the envelope bears tomorrow's date, and inside it, a tide. Two ways: open it and read the tide \u2014 the series becomes THE TIDE LETTERS; or seal it, post it to yourself \u2014 THE POSTMAN'S HALLWAY."""
+Episode 3 \u2014 LANTERN
+You chose to keep walking down, so the last step vanished behind you and the brass key melted in your hand \u2014 it will never open anything again. Then the staircase spoke in your handwriting, which it had been practising in the margins of every episode. Now, Viewer, two ways tempt you: climb back up through the dark and begin "The Staircase That Counts Backwards", or follow the voice down into the cellar and begin "The Postman Who Delivers Tomorrow"."""
 
 
 def main() -> None:
-    """Write the series text to /output/entry.txt (UTF-8)."""
     import os
 
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-    print(f"wrote /output/entry.txt ({len(ENTRY)} characters)")
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+    print(f"Wrote /output/entry.txt ({len(ENTRY)} characters)")
 
 
 if __name__ == "__main__":
